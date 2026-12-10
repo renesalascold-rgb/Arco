@@ -2,5 +2,13 @@
   "appId": "com.renesalas.arco",
   "appName": "Arco",
   "webDir": "www",
-  "android": { "backgroundColor": "#0d0b0a" }
+  "android": {
+    "backgroundColor": "#0d0b0a"
+  },
+  "plugins": {
+    "LocalNotifications": {
+      "smallIcon": "ic_stat_arco",
+      "iconColor": "#E2A65E"
+    }
+  }
 }

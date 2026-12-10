@@ -2,6 +2,22 @@
 
 App para Android para aprender violín desde cero hasta nivel avanzado. Libre, sin anuncios y sin conexión a internet.
 
+## Novedades de la versión 4
+
+- **Pantalla siempre encendida** mientras afinas, practicas, lees o usas el metrónomo.
+- **Grabarte y escucharte**: cada ejercicio se graba solo; al terminar aparece "Escúchate". Las últimas 15 grabaciones quedan en Progreso → Mis grabaciones.
+- **Acompañamiento de piano** (piano vertical de VSCO‑2): usa los acordes escritos en la partitura o arma la armonía sola, compás por compás.
+- **Modo Con tempo**: cuenta de entrada, la partitura avanza al tempo con el piano y cada nota se califica en su tiempo. Velocidad 60–100 %.
+- **Repertorio mexicano**: Cielito lindo, La cucaracha y Sobre las olas (Juventino Rosas), con acordes.
+- **Respaldo**: Ajustes → Datos → Guardar respaldo (compartir a Drive, correo o WhatsApp) y Restaurar respaldo.
+
+## Novedades de la versión 3
+
+- **Sonido de violín real**: grabaciones de un violín solista (VSCO‑2 Community Edition, dominio público CC0) con afinación corregida nota por nota y reverberación de sala. El metrónomo usa claves de madera reales.
+- **Rachas**: contador en el inicio, mejor racha, semana y calendario de 5 semanas, celebraciones a los 3, 7, 14, 21, 30, 50, 100… días. Un día cuenta con 2 minutos de práctica.
+- **Recordatorios**: notificación diaria a la hora que elijas (Ajustes → Recordatorios), aviso de "tu racha termina hoy" a las 21:30 si aún no practicas, y al tocarla se abre la práctica del día.
+- **Arreglo**: al salir de una lección (o de la app) se detiene todo el sonido.
+
 ## Qué trae (versión 2)
 
 - **Inicio** con el violín al centro y cuatro accesos: Afinador, Lecciones, Práctica (metrónomo) y Repertorio. Un solo botón, **Iniciar práctica**, arma la sesión del día.
@@ -73,4 +89,4 @@ Cada lección es un objeto en `content-*.js`. El cuerpo es una lista de bloques:
 - `{ tool: 'tuner' }` o `{ tool: 'metronome' }` — acceso a la herramienta.
 - `{ quiz: [{ q, options, a }] }` — preguntas de repaso.
 
-Las melodías incluidas son de dominio público (tradicionales, Beethoven, Petzold) o ejercicios originales.
+Los sonidos de violín y claves vienen de VSCO‑2 CE (CC0, ver `www/snd/LICENSE-VSCO2-CC0.txt`); el piano es el Upright Piano de Simon Dalzell (Ivy Audio) distribuido por Versilian Studios con permiso de redistribución (`www/snd/LICENSE-piano-VSCO2.txt`). Las melodías incluidas son de dominio público (tradicionales, Beethoven, Petzold) o ejercicios originales.

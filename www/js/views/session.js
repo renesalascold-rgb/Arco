@@ -1,6 +1,8 @@
 // Práctica guiada: un toque y la app arma y corre la sesión del día
 import { LEVELS, LESSONS, EXERCISES } from '../content.js';
-import { store, practiceTimer, today } from '../store.js';
+import { store, practiceTimer, today, streak } from '../store.js';
+import { weekStrip } from '../streaks.js';
+import { notificationsAvailable, enableReminders } from '../notify.js';
 import { esc, ICONS, $, $$, micErrorMessage } from '../ui.js';
 import { exerciseUI, runExercise, starsHTML } from '../engine.js';
 import { tunerUI, runTuner } from './tuner.js';
@@ -146,11 +148,20 @@ export function renderSession(el) {
         <span class="kicker">${early ? 'Sesión guardada' : 'Sesión completa'}</span>
         <h2>${early ? 'Buen trabajo' : '¡Práctica terminada!'}</h2>
         <div class="res-grid"><div class="glass"><b>${mins}</b><small>minutos</small></div><div class="glass"><b>${notes}</b><small>notas</small></div><div class="glass"><b>${stars}★</b><small>estrellas</small></div></div>
-        <p>${results.map(r => esc(r.title)).join(' · ')}</p>
+        <div class="sess-streak glass">${ICONS.flame}<b>${streak()}</b><span>${streak() === 1 ? 'día de racha' : 'días de racha'}</span></div>
+        ${weekStrip()}
+        ${notificationsAvailable() && !store().reminders.on && !store().reminders.asked ? `<button class="btn ghost wide" id="ssRemind">🔔 Recuérdame mañana a esta hora</button>` : ''}
         <a class="btn wide" href="#/">Listo</a>
       </div>`;
   }
 
+  el.addEventListener('click', async (e) => {
+    if (e.target.id !== 'ssRemind') return;
+    const d = new Date();
+    const ok = await enableReminders(d.getHours(), d.getMinutes());
+    e.target.textContent = ok ? '✓ Te aviso mañana' : 'Sin permiso para notificar';
+    e.target.disabled = true;
+  });
   timer.start();
   next();
   return () => { cleanupStep(); timer.stop(); };

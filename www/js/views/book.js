@@ -56,6 +56,7 @@ export function renderBook(el, id) {
         <div class="paper"><div class="abc"></div></div>
         <div class="score-tools">
           <button class="btn-round play" aria-label="Escuchar">${ICONS.play}</button>
+          <button class="chip-toggle on" aria-pressed="true" title="Acompañamiento de piano">${ICONS.piano} Piano</button>
           <label class="speed">Velocidad <input type="range" min="40" max="140" step="5" value="100"><output>100%</output></label>
           ${b.nopractice ? '' : `<a class="btn small ghost" href="#/practicar/ex/${b.exId}">${ICONS.mic} Practicar</a>`}
         </div></div>`) });
@@ -116,16 +117,18 @@ export function renderBook(el, id) {
     const abcEl = card.querySelector('.abc');
     let data;
     try { data = renderAbc(abcEl, b.abc, b.tempo || 80, { measuresPerLine: 3, staffwidth: 460 }); } catch (e) { abcEl.textContent = 'No se pudo dibujar la partitura.'; return; }
-    const player = makePlayer(() => data.events);
+    const player = makePlayer(() => data);
     players.push(player);
     const btn = card.querySelector('.play'), range = card.querySelector('input'), outp = card.querySelector('output');
     range.oninput = () => { outp.textContent = range.value + '%'; };
+    const pianoBtn = card.querySelector('.chip-toggle');
+    pianoBtn.onclick = (ev) => { ev.stopPropagation(); const on = !pianoBtn.classList.contains('on'); pianoBtn.classList.toggle('on', on); pianoBtn.setAttribute('aria-pressed', on); };
     btn.onclick = (ev) => {
       ev.stopPropagation();
       if (player.playing) { player.stop(); return; }
       players.forEach(p => p.stop());
       btn.innerHTML = ICONS.stop; btn.classList.add('on');
-      player.play(Math.round((b.tempo || 80) * range.value / 100), { end: () => { btn.innerHTML = ICONS.play; btn.classList.remove('on'); } });
+      player.play(Math.round((b.tempo || 80) * range.value / 100), { piano: pianoBtn.classList.contains('on'), end: () => { btn.innerHTML = ICONS.play; btn.classList.remove('on'); } });
     };
   }
 

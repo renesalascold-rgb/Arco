@@ -5,7 +5,7 @@ import { STRINGS, stringName, noteName } from '../notes.js';
 import { startMic, stopMic, readPitch, pitchSmoother, audioCtx, sustainTone, midiToFreq } from '../audio.js';
 
 // posición de cada clavija sobre la foto de la voluta (en %)
-const PEGS = { D: [25, 48, 'left'], G: [25, 72, 'left'], A: [85, 40, 'right'], E: [86, 63, 'right'] };
+const PEGS = { D: [21, 52, 'left'], G: [28, 79, 'left'], A: [71, 40, 'right'], E: [79, 62, 'right'] };
 const TURN = '<svg viewBox="0 0 40 40"><path d="M20 4 A16 16 0 0 1 36 20"/><path d="M36 20 l-4 -6 M36 20 l5 -5"/></svg>';
 
 export function tunerUI() {

@@ -11,6 +11,9 @@ const DEFAULTS = {
   tunedAt: 0,        // última vez que se afinó (ms)
   pages: {},         // página donde se quedó cada lección del libro
   bpm: 80,           // último tempo del metrónomo
+  bestStreak: 0,     // racha más larga
+  celebrated: [],    // hitos de racha ya celebrados
+  reminders: { on: false, hour: 19, minute: 0, asked: false },
   settings: { names: 'es', a4: 440, level: 'principiante', goal: 20 },
 };
 
@@ -34,6 +37,7 @@ export const today = (d = new Date()) => {
 
 export function addPractice(secs, what = 'Práctica') {
   if (secs < 1) return;
+  setTimeout(() => window.dispatchEvent(new Event('arco:practice')), 0);
   const d = today();
   data.log[d] = (data.log[d] || 0) + secs;
   const last = data.sessions[data.sessions.length - 1];
@@ -47,11 +51,14 @@ export function addPractice(secs, what = 'Práctica') {
   save();
 }
 
+// un día cuenta para la racha con al menos 2 minutos de práctica
+export const STREAK_SECS = 120;
 export function streak() {
   let n = 0;
   const d = new Date();
-  if (!(data.log[today(d)] >= 60)) d.setDate(d.getDate() - 1); // hoy aún no cuenta en contra
-  while (data.log[today(d)] >= 60) { n++; d.setDate(d.getDate() - 1); }
+  if (!(data.log[today(d)] >= STREAK_SECS)) d.setDate(d.getDate() - 1); // hoy aún no cuenta en contra
+  while (data.log[today(d)] >= STREAK_SECS) { n++; d.setDate(d.getDate() - 1); }
+  if (n > (data.bestStreak || 0)) { data.bestStreak = n; save(); }
   return n;
 }
 
@@ -70,4 +77,10 @@ export function practiceTimer(what) {
     stop() { if (start) { addPractice(Math.round((Date.now() - start) / 1000), what); start = 0; } },
     get running() { return !!start; },
   };
+}
+
+/** Reemplaza todo el progreso por un respaldo */
+export function importStore(obj) {
+  localStorage.setItem(KEY, JSON.stringify(obj));
+  load();
 }

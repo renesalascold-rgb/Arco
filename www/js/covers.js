@@ -52,9 +52,9 @@ export function coverSVG(levelIdx, name) {
 
 // Fotografías del violín (recortadas de la imagen del diseño)
 const PHOTOS = {
-  partes: 'violin', comprar: 'body', cuidado: 'bridge', afinar: 'head',
+  partes: 'violin', comprar: 'body', cuidado: 'bridge', afinar: 'scroll',
 };
-const CYCLE = ['head', 'bridge', 'body', 'chin'];
+const CYCLE = ['scroll', 'bridge', 'body', 'chin'];
 
 /** Imagen para la portada de un capítulo */
 export function chapterArt(lesson, index) {

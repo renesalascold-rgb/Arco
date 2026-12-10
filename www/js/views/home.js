@@ -1,7 +1,8 @@
 import { LESSONS, EXERCISES } from '../content.js';
-import { store, settings, today } from '../store.js';
+import { store, settings, today, streak } from '../store.js';
 import { ICONS, esc } from '../ui.js';
 import { PIECES } from './repertoire.js';
+import { streakChip, checkMilestone, celebrate, practicedToday } from '../streaks.js';
 
 export function renderHome(el) {
   const s = store();
@@ -13,7 +14,7 @@ export function renderHome(el) {
 
   el.innerHTML = `
     <section class="home">
-      <div class="brand"><h1>ARCO</h1><p><i class="${met ? 'met' : ''}"></i>${mins} min hoy</p></div>
+      <div class="brand"><h1>ARCO</h1><div class="brand-row"><p><i class="${met ? 'met' : ''}"></i>${mins} min hoy</p>${streakChip()}</div></div>
       <div class="stage">
         <svg class="rings" viewBox="0 0 400 400" aria-hidden="true">
           <circle cx="200" cy="200" r="196" class="r2"/><circle cx="200" cy="200" r="160"/><circle cx="200" cy="200" r="122" class="r2"/>
@@ -26,6 +27,8 @@ export function renderHome(el) {
         <a class="orb glass o4" href="#/repertorio">${ICONS.music}<b>Repertorio</b><small>${PIECES.length} piezas</small></a>
       </div>
       <a class="start glass" href="#/sesion">${ICONS.play.replace('fill="currentColor" stroke="none"', '')}Iniciar práctica</a>
-      <p class="home-next">Sigue: ${esc(next.title)}</p>
+      <p class="home-next">${!practicedToday() && streak() > 0 ? `Practica hoy para no perder tu racha de ${streak()} días` : `Sigue: ${esc(next.title)}`}</p>
     </section>`;
+  const m = checkMilestone();
+  if (m) setTimeout(() => celebrate(m), 900);
 }

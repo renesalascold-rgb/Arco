@@ -10,6 +10,10 @@ const PIECE_INFO = {
   'Minueto en Sol — parte A': 'C. Petzold · Sol mayor',
   'Minueto en Sol — parte B': 'C. Petzold · Sol mayor',
   'Melodía en 6/8': 'Estudio en compás compuesto',
+  'Cielito lindo': 'Quirino Mendoza y Cortés · ranchera valseada',
+  'La cucaracha': 'Tradicional mexicana · corrido',
+  'Sobre las olas — parte A': 'Juventino Rosas · vals (1888)',
+  'Sobre las olas — parte B': 'Juventino Rosas · vals (1888)',
 };
 export const PIECES = Object.values(EXERCISES).filter(e => e.lesson && PIECE_INFO[e.title]);
 

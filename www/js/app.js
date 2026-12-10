@@ -10,6 +10,11 @@ import { renderMetronome } from './views/metronome.js';
 import { renderProgress } from './views/progress.js';
 import { renderSettings } from './views/settings.js';
 import { ICONS } from './ui.js';
+import { hushAll } from './audio.js';
+import { stopPlayback } from './recorder.js';
+import { setAwake } from './awake.js';
+import { initReminders, refreshReminders } from './notify.js';
+import { checkMilestone } from './streaks.js';
 
 const main = document.getElementById('main');
 const nav = document.getElementById('nav');
@@ -29,6 +34,8 @@ const IMMERSIVE = /^#\/(afinador|sesion|practicar\/ex|leccion)/;
 function route() {
   const h = location.hash || '#/';
   if (cleanup) { try { cleanup(); } catch (e) { console.error(e); } cleanup = null; }
+  hushAll(); stopPlayback(); // nada de la pantalla anterior sigue sonando
+  setAwake(/^#\/(afinador|sesion|practicar\/ex|metronomo|leccion|lectura)/.test(h)); // pantalla encendida mientras practicas
   document.body.classList.toggle('immersive', IMMERSIVE.test(h));
   main.innerHTML = '';
   window.scrollTo(0, 0);
@@ -55,6 +62,8 @@ function route() {
 
 window.addEventListener('hashchange', route);
 route();
+document.addEventListener('visibilitychange', () => { if (document.hidden) { hushAll(); stopPlayback(); } });
+initReminders();
 
 // Botón "atrás" de Android
 const App = window.Capacitor?.Plugins?.App;
@@ -65,6 +74,6 @@ if (App) {
     else if (/^#\/(biblioteca|progreso|ajustes|repertorio|afinador|metronomo|sesion)$/.test(h)) location.hash = '#/';
     else history.back();
   });
-  App.addListener('pause', () => { if (cleanup) { try { cleanup(); } catch (e) {} cleanup = null; } });
-  App.addListener('resume', () => route());
+  App.addListener('pause', () => { if (cleanup) { try { cleanup(); } catch (e) {} cleanup = null; } hushAll(); refreshReminders(); });
+  App.addListener('resume', () => { route(); refreshReminders(); });
 }
