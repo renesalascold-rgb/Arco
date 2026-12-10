@@ -170,6 +170,7 @@ export function detectPitch(data, sr) {
     period = (bestL + interp(dm, bestV, dp)) / k;
   }
   const freq = sr / period;
+  if (freq < 170 || freq > 3300) return { freq: 0, rms, clarity: 0 };
   return { freq, rms, clarity: 1 - cm[tau] };
 }
 

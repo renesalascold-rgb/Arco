@@ -33,11 +33,11 @@ export function renderReading(el) {
   const ROUNDS = 10;
 
   el.innerHTML = `
-    <header class="bar-top"><a href="#/practicar" class="icon-btn" aria-label="Volver">${ICONS.back}</a><span>Lectura de notas</span></header>
+    <header class="bar-top"><a href="#/repertorio" class="icon-btn" aria-label="Volver">${ICONS.back}</a><span>Lectura de notas</span></header>
     <section class="reading">
-      <div class="seg" id="rdLevel">${Object.entries(LEVELS).map(([k, v]) => `<button data-l="${k}" class="${k == 1 ? 'on' : ''}">Nivel ${k}</button>`).join('')}</div>
+      <div class="seg glass" id="rdLevel">${Object.entries(LEVELS).map(([k, v]) => `<button data-l="${k}" class="${k == 1 ? 'on' : ''}">Nivel ${k}</button>`).join('')}</div>
       <p class="intro" id="rdLevelName"></p>
-      <div class="seg" id="rdMode"><button data-m="tap" class="on">Elegir el nombre</button><button data-m="mic">Tocarla en el violín</button></div>
+      <div class="seg glass" id="rdMode"><button data-m="tap" class="on">Elegir el nombre</button><button data-m="mic">Tocarla en el violín</button></div>
       <div class="paper note-paper"><div id="rdStaff"></div></div>
       <p class="rd-status" id="rdStatus"></p>
       <div class="opts4" id="rdOpts"></div>
@@ -59,7 +59,7 @@ export function renderReading(el) {
       const opts = new Set([noteName(m, { flats: flat })]);
       while (opts.size < 4) opts.add(noteName(pool[Math.floor(Math.random() * pool.length)] + (Math.random() < 0.3 ? 1 : 0), { flats: flat }));
       const arr = [...opts].sort(() => Math.random() - 0.5);
-      $('#rdOpts', el).innerHTML = arr.map(o => `<button>${o}</button>`).join('');
+      $('#rdOpts', el).innerHTML = arr.map(o => `<button class="glass">${o}</button>`).join('');
       $$('#rdOpts button', el).forEach(b => b.onclick = () => answer(b));
       $('#rdStatus', el).textContent = '¿Qué nota es?';
     } else {

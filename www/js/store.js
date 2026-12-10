@@ -8,6 +8,9 @@ const DEFAULTS = {
   sessions: [],      // [{ date, secs, what }]
   stats: {},         // práctica con micrófono { exId: { best, last, date } }
   reading: { best: 0, total: 0, correct: 0 },
+  tunedAt: 0,        // última vez que se afinó (ms)
+  pages: {},         // página donde se quedó cada lección del libro
+  bpm: 80,           // último tempo del metrónomo
   settings: { names: 'es', a4: 440, level: 'principiante', goal: 20 },
 };
 

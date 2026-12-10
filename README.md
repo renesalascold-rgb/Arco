@@ -2,7 +2,14 @@
 
 App para Android para aprender violín desde cero hasta nivel avanzado. Libre, sin anuncios y sin conexión a internet.
 
-## Qué trae
+## Qué trae (versión 2)
+
+- **Inicio** con el violín al centro y cuatro accesos: Afinador, Lecciones, Práctica (metrónomo) y Repertorio. Un solo botón, **Iniciar práctica**, arma la sesión del día.
+- **Práctica guiada automática**: afina (si hace falta), calentamiento, escala, ejercicio de tu lección y una pieza. El micrófono se activa solo, la partitura avanza contigo, si una nota cuesta suena sola y aparece en el diapasón, y pasa al siguiente ejercicio sin tocar nada.
+- **Afinador automático**: reconoce qué cuerda tocas, ilumina su clavija en la foto del violín, dice si apretar o aflojar y marca cada cuerda afinada.
+- **Biblioteca**: seis libros (uno por nivel); cada lección es un capítulo con portada, imágenes, páginas que se pasan deslizando o tocando el borde, y página final.
+
+Además:
 
 - **Curso de 38 lecciones** en 6 niveles: Antes de tocar, Principiante I y II, Intermedio, Avanzado, Musicalidad y estudio.
 - **Partituras que suenan**: más de 50 ejercicios y canciones; se pueden escuchar a distintas velocidades.

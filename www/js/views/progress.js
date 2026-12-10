@@ -1,8 +1,7 @@
 // Registro de práctica, progreso y ajustes
 import { LEVELS, LESSONS } from '../content.js';
-import { store, settings, setSetting, streak, today, addPractice, resetAll, save } from '../store.js';
+import { store, settings, streak, today, addPractice } from '../store.js';
 import { esc, ICONS, $, $$, toast, fmtTime } from '../ui.js';
-import { DIFFICULTY } from './practice.js';
 
 const CATS = ['Escalas', 'Técnica de arco', 'Repertorio', 'Estudios', 'Lectura', 'Clase con maestro', 'Práctica libre'];
 let manual = null; // { start, what } — sobrevive al cambiar de pantalla
@@ -22,7 +21,7 @@ export function renderProgress(el) {
   el.innerHTML = `
     <header class="top"><div><p class="eyebrow">Tu registro</p><h1>Progreso</h1></div></header>
     <section class="stats">
-      <div class="today">
+      <div class="today glass">
         <div class="ring big" style="--p:${pct}"><span><b>${Math.round(todaySecs / 60)}</b><small>de ${goal} min</small></span></div>
         <div class="today-side">
           <div class="streak">${ICONS.flame}<b>${streak()}</b><span>${streak() === 1 ? 'día seguido' : 'días seguidos'}</span></div>
@@ -64,29 +63,7 @@ export function renderProgress(el) {
       <ul class="sessions">${s.sessions.slice(-12).reverse().map(x => `<li><span>${esc(x.what)}</span><small>${esc(x.date)}</small><b>${fmtTime(x.secs)}</b></li>`).join('') || '<li class="empty">Aún no hay sesiones. ¡Empieza hoy!</li>'}</ul>
     </section>
 
-    <section class="settings">
-      <h3 class="sec">${ICONS.gear} Ajustes</h3>
-      <label class="field"><span>Nombres de notas</span><select id="stNames"><option value="es">Do, Re, Mi…</option><option value="en">C, D, E…</option></select></label>
-      <label class="field"><span>Meta diaria</span><select id="stGoal">${[10, 15, 20, 30, 45, 60, 90, 120].map(m => `<option value="${m}">${m} minutos</option>`).join('')}</select></label>
-      <label class="field"><span>Exigencia de afinación</span><select id="stLevel">${Object.entries(DIFFICULTY).map(([k, v]) => `<option value="${k}">${v.label}</option>`).join('')}</select></label>
-      <label class="field"><span>La de referencia</span><select id="stA4">${[436, 438, 439, 440, 441, 442, 443, 444, 445].map(v => `<option value="${v}">${v} Hz</option>`).join('')}</select></label>
-      <button class="btn ghost danger" id="stReset">Borrar todo mi progreso</button>
-      <p class="foot">Arco · versión 1.0 · tus datos se guardan solo en este teléfono.</p>
-    </section>`;
-
-  $('#stNames', el).value = settings().names;
-  $('#stGoal', el).value = settings().goal;
-  $('#stLevel', el).value = settings().level;
-  $('#stA4', el).value = settings().a4;
-  $('#stNames', el).onchange = (e) => setSetting('names', e.target.value);
-  $('#stGoal', el).onchange = (e) => { setSetting('goal', +e.target.value); renderProgress(el); };
-  $('#stLevel', el).onchange = (e) => setSetting('level', e.target.value);
-  $('#stA4', el).onchange = (e) => setSetting('a4', +e.target.value);
-  $('#stReset', el).onclick = () => {
-    const b = $('#stReset', el);
-    if (b.dataset.confirm) { resetAll(); toast('Progreso borrado'); renderProgress(el); }
-    else { b.dataset.confirm = '1'; b.textContent = 'Toca otra vez para confirmar'; setTimeout(() => { if (b.isConnected) { delete b.dataset.confirm; b.textContent = 'Borrar todo mi progreso'; } }, 3000); }
-  };
+`;
 
   if (manual) $('#pgCat', el).value = manual.what;
   let tick = 0;

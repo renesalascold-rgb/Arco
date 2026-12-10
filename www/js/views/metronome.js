@@ -1,17 +1,18 @@
 // Metrónomo con programador de audio (lookahead)
-import { practiceTimer } from '../store.js';
+import { practiceTimer, store, save } from '../store.js';
 import { ICONS, $, $$ } from '../ui.js';
 import { audioCtx, click } from '../audio.js';
 
 const TEMPO_NAMES = [[40, 'Grave'], [50, 'Largo'], [60, 'Adagio'], [72, 'Andante'], [96, 'Moderato'], [120, 'Allegro'], [156, 'Vivace'], [176, 'Presto'], [999, 'Prestissimo']];
 const tempoName = (b) => TEMPO_NAMES.find(([t]) => b < t)[1];
 
-const state = { bpm: 80, beats: 4, sub: 1, accent: true };
+const state = { bpm: store().bpm || 80, beats: 4, sub: 1, accent: true };
 
 export function renderMetronome(el) {
   el.innerHTML = `
-    <header class="top"><div><p class="eyebrow">Metrónomo</p><h1>Pulso</h1></div></header>
+    <header class="bar-top"><a href="#/" class="icon-btn" aria-label="Volver">${ICONS.back}</a><span>Metrónomo</span></header>
     <section class="metro">
+      <svg class="pendulum" viewBox="0 0 180 180"><path d="M60 170 L120 170 L104 20 L76 20 Z"/><g class="arm" id="mtArm"><line x1="90" y1="160" x2="90" y2="34"/><circle cx="90" cy="72" r="9"/></g></svg>
       <div class="beats" id="mtBeats"></div>
       <div class="bpm"><button class="icon-btn lg" id="mtMinus">−</button>
         <div><b id="mtBpm">${state.bpm}</b><small id="mtName">${tempoName(state.bpm)}</small></div>
@@ -20,16 +21,16 @@ export function renderMetronome(el) {
       <button class="btn wide big" id="mtGo">${ICONS.play} Iniciar</button>
       <button class="btn wide ghost" id="mtTap">Marcar el tempo (tap)</button>
       <h3 class="sec">Tiempos por compás</h3>
-      <div class="seg" id="mtMeter">${[1, 2, 3, 4, 5, 6, 7].map(n => `<button data-n="${n}" class="${n === state.beats ? 'on' : ''}">${n}</button>`).join('')}</div>
+      <div class="seg glass" id="mtMeter">${[1, 2, 3, 4, 5, 6, 7].map(n => `<button data-n="${n}" class="${n === state.beats ? 'on' : ''}">${n}</button>`).join('')}</div>
       <h3 class="sec">Subdivisión</h3>
-      <div class="seg" id="mtSub">${[[1, '♩'], [2, '♫ 2'], [3, '3'], [4, '♬ 4']].map(([n, l]) => `<button data-n="${n}" class="${n === state.sub ? 'on' : ''}">${l}</button>`).join('')}</div>
+      <div class="seg glass" id="mtSub">${[[1, '♩'], [2, '♫ 2'], [3, '3'], [4, '♬ 4']].map(([n, l]) => `<button data-n="${n}" class="${n === state.sub ? 'on' : ''}">${l}</button>`).join('')}</div>
       <label class="check"><input type="checkbox" id="mtAcc" ${state.accent ? 'checked' : ''}> Acentuar el primer tiempo</label>
       <p class="intro small">Consejo: aprende un pasaje lento y sube de 4 en 4 cuando te salga bien tres veces seguidas.</p>
     </section>`;
 
   let running = false, nextTime = 0, tick = 0, timerId = 0, taps = [];
   const visQueue = [];
-  let raf = 0;
+  let raf = 0, swing = 24;
   const timer = practiceTimer('Metrónomo');
 
   function drawBeats() {
@@ -40,6 +41,7 @@ export function renderMetronome(el) {
     $('#mtBpm', el).textContent = state.bpm;
     $('#mtName', el).textContent = tempoName(state.bpm);
     $('#mtRange', el).value = state.bpm;
+    store().bpm = state.bpm; save();
   }
   function schedule() {
     const c = audioCtx();
@@ -59,6 +61,7 @@ export function renderMetronome(el) {
     while (visQueue.length && visQueue[0].t <= c.currentTime) {
       const { beat } = visQueue.shift();
       $$('#mtBeats i', el).forEach((d, i) => d.classList.toggle('on', i === beat));
+      const arm = $('#mtArm', el); swing = -swing; if (arm) { arm.style.transition = `transform ${60 / state.bpm}s ease-in-out`; arm.style.transform = `rotate(${swing}deg)`; }
     }
   }
   function start() {
