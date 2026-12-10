@@ -1,0 +1,19 @@
+{
+  "name": "arco-violin",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Arco: app para aprender violín desde cero hasta avanzado",
+  "scripts": {
+    "copy-libs": "node scripts/copy-libs.mjs",
+    "sync": "npm run copy-libs && npx cap sync android"
+  },
+  "dependencies": {
+    "@capacitor/android": "^9.1.1",
+    "@capacitor/app": "^9.0.2",
+    "@capacitor/core": "^9.1.1",
+    "abcjs": "^6.7.3"
+  },
+  "devDependencies": {
+    "@capacitor/cli": "^9.1.1"
+  }
+}

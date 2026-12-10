@@ -1,0 +1,6 @@
+{
+  "appId": "com.renesalas.arco",
+  "appName": "Arco",
+  "webDir": "www",
+  "android": { "backgroundColor": "#15110e" }
+}
