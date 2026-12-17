@@ -35,7 +35,7 @@ export function renderSettings(el) {
       <div class="set-row" id="stImportConfirm" hidden><span id="stImportTxt"></span><button class="btn small" id="stImportOk">Restaurar</button></div>
       <div class="set-row"><span>Tu progreso<small>Se guarda en este teléfono</small></span><button class="btn small ghost danger" id="stReset">Borrar</button></div>
     </div>
-    <p class="foot">Arco · versión 4.0 · libre y sin anuncios</p>`;
+    <p class="foot">Arco · versión 5.0 · libre y sin anuncios</p>`;
   const rem = $('#stRem', el);
   if (rem) {
     rem.onchange = async () => {

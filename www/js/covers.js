@@ -12,21 +12,6 @@ const LEATHER = [
   ['#4a3a14', '#1f1706'], // Musicalidad — ocre
 ];
 
-const EMBLEMS = [
-  // voluta
-  `<path d="M60 40 a22 22 0 1 1 -1 0 M60 52 a10 10 0 1 1 -1 0 M60 62 c0 6 5 8 8 4" fill="none" stroke="url(#gold)" stroke-width="3" stroke-linecap="round"/><path d="M52 84 h16 l-3 40 h-10 z" fill="none" stroke="url(#gold)" stroke-width="3"/>`,
-  // arco y cuerdas
-  `<path d="M28 116 L92 40" stroke="url(#gold)" stroke-width="4" stroke-linecap="round"/><path d="M34 120 L96 46" stroke="url(#gold)" stroke-width="1.6"/><rect x="24" y="108" width="14" height="10" transform="rotate(-50 31 113)" fill="url(#gold)"/><path d="M40 56 v70 M52 56 v70 M64 56 v70 M76 56 v70" stroke="url(#gold)" stroke-width="1" opacity=".6"/>`,
-  // notas
-  `<path d="M42 110 V58 l40 -10 v52" fill="none" stroke="url(#gold)" stroke-width="3.5"/><ellipse cx="35" cy="110" rx="9" ry="7" fill="url(#gold)" transform="rotate(-20 35 110)"/><ellipse cx="75" cy="100" rx="9" ry="7" fill="url(#gold)" transform="rotate(-20 75 100)"/><path d="M42 68 l40 -10" stroke="url(#gold)" stroke-width="6"/>`,
-  // efe
-  `<path d="M68 42 C46 48 76 72 60 84 C44 96 74 120 52 126" fill="none" stroke="url(#gold)" stroke-width="5" stroke-linecap="round"/><circle cx="72" cy="42" r="7" fill="url(#gold)"/><circle cx="48" cy="126" r="7" fill="url(#gold)"/><path d="M48 76 l12 -4 M60 98 l12 -4" stroke="url(#gold)" stroke-width="4" stroke-linecap="round"/>`,
-  // estrella de quintas
-  `<g fill="none" stroke="url(#gold)" stroke-width="2"><circle cx="60" cy="84" r="38"/><circle cx="60" cy="84" r="26" opacity=".6"/><path d="M60 46 L71 74 L98 84 L71 94 L60 122 L49 94 L22 84 L49 74 Z" fill="url(#gold)" fill-opacity=".25"/></g>`,
-  // laurel
-  `<g fill="none" stroke="url(#gold)" stroke-width="2.4" stroke-linecap="round"><path d="M60 126 C30 116 26 78 40 50"/><path d="M60 126 C90 116 94 78 80 50"/></g><g fill="url(#gold)"><ellipse cx="36" cy="66" rx="5" ry="9" transform="rotate(-30 36 66)"/><ellipse cx="34" cy="86" rx="5" ry="9" transform="rotate(-50 34 86)"/><ellipse cx="42" cy="106" rx="5" ry="9" transform="rotate(-70 42 106)"/><ellipse cx="84" cy="66" rx="5" ry="9" transform="rotate(30 84 66)"/><ellipse cx="86" cy="86" rx="5" ry="9" transform="rotate(50 86 86)"/><ellipse cx="78" cy="106" rx="5" ry="9" transform="rotate(70 78 106)"/></g><circle cx="60" cy="84" r="10" fill="none" stroke="url(#gold)" stroke-width="2"/>`,
-];
-
 export function coverSVG(levelIdx, name) {
   const [c1, c2] = LEATHER[levelIdx % LEATHER.length];
   const id = `lv${levelIdx}`;
@@ -44,7 +29,7 @@ export function coverSVG(levelIdx, name) {
     <rect x="8" y="8" width="104" height="152" rx="3" fill="none" stroke="url(#gold)" stroke-width=".8" opacity=".8"/>
     <rect x="11" y="11" width="98" height="146" rx="2" fill="none" stroke="url(#gold)" stroke-width=".4" opacity=".6"/>
     <text x="60" y="34" class="cv-num">${ROMAN[levelIdx]}</text>
-    <g transform="translate(10.8 10.5) scale(.82)">${EMBLEMS[levelIdx % EMBLEMS.length]}</g>
+    <image href="img/libro/${levelIdx + 1}.webp" x="18" y="39" width="84" height="84"/>
     <text x="60" y="${l2 ? 135 : 142}" class="cv-title" ${l1.length > 9 ? 'textLength="92" lengthAdjust="spacingAndGlyphs"' : ''}>${l1}</text>
     ${l2 ? `<text x="60" y="149" class="cv-title" ${l2.length > 9 ? 'textLength="92" lengthAdjust="spacingAndGlyphs"' : ''}>${l2}</text>` : ''}
   </svg>`;
@@ -57,7 +42,13 @@ const PHOTOS = {
 const CYCLE = ['scroll', 'bridge', 'body', 'chin'];
 
 // Capítulos con lámina propia en img/cap/<id>.webp (se preparan con scripts/lamina.py)
-const PLATES = new Set([]);
+const PLATES = new Set([
+  'comprar', 'cuidado', 'afinar', 'lectura-1', 'primeros-dedos', 're-mayor', 'la-mayor',
+  'primeras-canciones', 'patrones', 'do-sol-mayor', 'lectura-2', 'golpes-1', 'cuarto-dedo', 'dobles-1',
+  'minueto', 'menores', 'tercera-posicion', 'cambios', 'otras-posiciones', 'vibrato', 'escalas-avanzadas',
+  'golpes-2', 'dobles-2', 'lectura-3', 'posiciones-altas', 'vibrato-avanzado', 'golpes-saltados', 'armonicos',
+  'acordes-pizz', 'dobles-avanzadas', 'sonido-fraseo', 'estilos', 'musica-mexicana', 'como-estudiar', 'repertorio',
+]);
 
 /** Imagen para la portada de un capítulo */
 export function chapterArt(lesson, index) {

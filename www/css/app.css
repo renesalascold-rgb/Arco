@@ -344,8 +344,13 @@ input[type=range] { accent-color: var(--amber); }
 .ill-wrap.on-paper { background: var(--paper); }
 .plate.on-paper, .plate.on-paper .ill-wrap { background: none; box-shadow: none; padding: 0; }
 .ill-postura .pt circle { stroke: #b5471f; stroke-width: 8; }
-.ill-postura .cap text, .ill-agarre .cap6 text { font: 700 54px var(--serif); fill: #6e3415; }
+.ill-postura .cap text, .ill-agarre .cap6 text { font: 700 54px var(--serif); font-variant-numeric: lining-nums; fill: #6e3415; }
 .chap .art.painted img { -webkit-mask-image: none; mask-image: none; filter: none; }
+/* teléfonos chicos: la portada del capítulo cabe completa */
+@media (max-height: 700px) {
+  .chap { gap: 2px; } .chap h2 { font-size: 29px; } .chap .sum { font-size: 17px; line-height: 1.3; margin-bottom: 4px; }
+  .chap .art { margin-top: 4px; } .chap .art img { max-height: 27vh; } .chap .art .ill { max-height: 27vh; } .chap .plate { margin: 4px 0 8px; }
+}
 .ill-mov .zone { opacity: .22; } .ill-mov .z1 { fill: #6a7fa8; } .ill-mov .z2 { fill: var(--green); opacity: .3; } .ill-mov .z3 { fill: #c4553a; }
 .ill-mov .r { text-anchor: end; font-size: 13px; fill: var(--muted); } .ill-mov .r.ok { fill: var(--green); font-weight: 700; }
 .ill-mov .bow-slide { animation: bowx 7s ease-in-out infinite; }

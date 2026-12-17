@@ -2,6 +2,15 @@
 
 App para Android para aprender violín desde cero hasta nivel avanzado. Libre, sin anuncios y sin conexión a internet.
 
+## Novedades de la versión 5
+
+- **Láminas pintadas**: cada capítulo tiene su propia ilustración, pintada sobre el papel del libro.
+- **Postura y agarre del arco**: láminas nuevas con indicaciones animadas, paso a paso.
+- **Partes del violín y movimiento del arco**: ahora sobre la fotografía del violín.
+- **Portadas con emblemas dorados** para los seis libros.
+
+Las láminas se hicieron con Higgsfield (Nano Banana 3) y se preparan con `scripts/lamina.py`.
+
 ## Novedades de la versión 4
 
 - **Pantalla siempre encendida** mientras afinas, practicas, lees o usas el metrónomo.

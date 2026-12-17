@@ -11,14 +11,22 @@ from PIL import Image
 def transparente(img):
     """Quita el blanco: cada color queda igual sobre blanco y se mezcla con el papel debajo."""
     a = np.asarray(img.convert('RGB'), np.float32) / 255
-    a = np.clip(a / 0.985, 0, 1)                      # el casi blanco pasa a blanco
+    a = np.clip(a / 0.975, 0, 1)                      # el casi blanco pasa a blanco
     alfa = 1 - a.min(axis=2, keepdims=True)
     color = np.where(alfa > 0, (a - (1 - alfa)) / np.maximum(alfa, 1e-4), 0)
     return Image.fromarray((np.concatenate([color, alfa], 2) * 255).round().astype('uint8'), 'RGBA')
 
 
+def sobre_negro(img):
+    """Para el dorado sobre fondo negro: la luz pasa a opacidad, y el oro se estampa sobre la piel del libro."""
+    a = np.asarray(img.convert('RGB'), np.float32) / 255
+    alfa = np.clip((a.max(axis=2, keepdims=True) - 0.06) / 0.5, 0, 1)
+    return Image.fromarray((np.concatenate([np.clip(a * 1.12, 0, 1), alfa], 2) * 255).round().astype('uint8'), 'RGBA')
+
+
 def recorta(img, margen=0.03):
-    tinta = np.asarray(img.convert('RGB')).min(axis=2) < 236
+    g = np.asarray(img.convert('RGB'))
+    tinta = g.max(axis=2) > 60 if o.negro else g.min(axis=2) < 236
     f = np.where(tinta.sum(1) > 2)[0]; c = np.where(tinta.sum(0) > 2)[0]
     if not len(f) or not len(c): raise SystemExit('celda vacía')
     m = int(max(img.size) * margen)
@@ -26,16 +34,16 @@ def recorta(img, margen=0.03):
 
 
 def guarda(img, destino, ancho):
-    img = transparente(img)
-    img.thumbnail((ancho, ancho), Image.LANCZOS)
+    img = img.convert('RGB'); img.thumbnail((ancho, ancho), Image.LANCZOS)
+    img = sobre_negro(img) if o.negro else transparente(img)
     destino.parent.mkdir(parents=True, exist_ok=True)
-    img.save(destino, 'WEBP', quality=82, alpha_quality=90, method=6)
+    img.save(destino, 'WEBP', quality=70, alpha_quality=60, method=6)
     print(destino, img.size, destino.stat().st_size // 1024, 'KB')
 
 
 p = argparse.ArgumentParser()
 p.add_argument('origen'); p.add_argument('destino'); p.add_argument('nombres', nargs='*')
-p.add_argument('--hoja'); p.add_argument('--ancho', type=int, default=640); p.add_argument('--completa', action='store_true')
+p.add_argument('--hoja'); p.add_argument('--ancho', type=int, default=640); p.add_argument('--completa', action='store_true'); p.add_argument('--negro', action='store_true')
 o = p.parse_args()
 im = Image.open(o.origen)
 if o.hoja:
