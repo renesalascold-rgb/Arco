@@ -1,6 +1,26 @@
-// Ilustraciones animadas (SVG original + animaciones CSS)
+// Ilustraciones animadas (fotografía del violín + SVG original + animaciones CSS)
 
-const violinBody = `M150 205 C120 205 92 212 90 240 C88 268 104 290 112 300 C118 310 118 322 112 334 C104 350 80 372 80 410 C80 452 112 470 150 470 C188 470 220 452 220 410 C220 372 196 350 188 334 C182 322 182 310 188 300 C196 290 212 268 210 240 C208 212 180 205 150 205 Z`;
+// Arco con la punta en x=0 y el talón a la derecha; la vara se curva hacia las cerdas
+const BOW_DEFS = `<defs>
+    <linearGradient id="bowWood" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#d08a4e"/><stop offset=".45" stop-color="#8a4520"/><stop offset="1" stop-color="#4c2210"/></linearGradient>
+    <linearGradient id="bowHair" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#fffaf0"/><stop offset="1" stop-color="#cfc4ae"/></linearGradient>
+    <linearGradient id="bowEbony" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#7a6e66"/><stop offset=".35" stop-color="#453b35"/><stop offset="1" stop-color="#2a2320"/></linearGradient>
+    <linearGradient id="bowMetal" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#f7f3ea"/><stop offset=".5" stop-color="#a9a49a"/><stop offset="1" stop-color="#6f6a62"/></linearGradient>
+  </defs>`;
+function bow(len) {
+  const f = len - 78; // inicio del talón
+  return `<g class="bow">
+    <path d="M14 33 H${f + 4} V40 H14 Z" fill="url(#bowHair)"/>
+    <path d="M22 0 Q${len / 2} 22 ${len - 16} 3 L${len - 16} 12 Q${len / 2} 29 30 8 Z" fill="url(#bowWood)"/>
+    <path d="M0 1 Q12 -3 34 0 L34 8 Q24 12 22 24 L20 40 L10 40 Q10 20 0 1 Z" fill="url(#bowWood)"/>
+    <path d="M9 37 H21 L20 41 H10 Z" fill="#f4ecdc"/>
+    <rect x="${f - 44}" y="4" width="40" height="11" rx="3" fill="url(#bowEbony)"/><rect x="${f - 66}" y="5" width="21" height="10" rx="2" fill="url(#bowMetal)"/>
+    <path d="M${f} 12 H${f + 60} V40 Q${f + 60} 43 ${f + 57} 43 H${f + 8} Q${f + 10} 24 ${f} 12 Z" fill="url(#bowEbony)"/>
+    <rect x="${f + 2}" y="31" width="14" height="12" rx="1.5" fill="url(#bowMetal)"/>
+    <circle cx="${f + 36}" cy="27" r="6.5" fill="#e9e6ea" stroke="#b9b2a6" stroke-width="1.5"/>
+    <rect x="${len - 17}" y="1" width="17" height="12" rx="2.5" fill="url(#bowMetal)"/>
+  </g>`;
+}
 
 function labels(items, x0) {
   return items.map((it, i) => `
@@ -12,64 +32,35 @@ function labels(items, x0) {
 }
 
 const ILL = {
-  partes: () => `
-  <svg viewBox="0 0 380 620" class="ill ill-partes" role="img" aria-label="Partes del violín y del arco">
-    <defs>
-      <linearGradient id="wood" x1="0" x2="1" y1="0" y2="1"><stop offset="0" stop-color="#c8742f"/><stop offset="0.55" stop-color="#9a4a1c"/><stop offset="1" stop-color="#6e3012"/></linearGradient>
-    </defs>
-    <!-- voluta y clavijero -->
-    <circle cx="150" cy="30" r="14" fill="url(#wood)" stroke="#4a210c" stroke-width="2"/>
-    <path d="M150 22 a8 8 0 1 1 -6 12" fill="none" stroke="#4a210c" stroke-width="2"/>
-    <rect x="139" y="42" width="22" height="38" rx="6" fill="url(#wood)" stroke="#4a210c" stroke-width="2"/>
-    <g fill="#2a1a12"><rect x="118" y="48" width="22" height="7" rx="3"/><rect x="160" y="52" width="22" height="7" rx="3"/><rect x="118" y="64" width="22" height="7" rx="3"/><rect x="160" y="68" width="22" height="7" rx="3"/></g>
-    <!-- mástil -->
-    <rect x="141" y="80" width="18" height="130" fill="#b5652a"/>
-    <!-- cuerpo -->
-    <path d="${violinBody}" fill="url(#wood)" stroke="#4a210c" stroke-width="2.5"/>
-    <path d="${violinBody}" fill="none" stroke="#2a1208" stroke-width="1" transform="translate(150 337) scale(0.95) translate(-150 -337)" opacity="0.6"/>
-    <!-- diapasón -->
-    <path d="M141 84 L159 84 L164 300 L136 300 Z" fill="#1d1613"/>
-    <rect x="139" y="81" width="22" height="4" fill="#efe4cf"/>
-    <!-- efes -->
-    <path d="M118 345 c8 -6 2 -18 8 -26 M118 345 c-4 8 4 22 -4 32" fill="none" stroke="#1d0d05" stroke-width="3" stroke-linecap="round"/>
-    <path d="M182 345 c-8 -6 -2 -18 -8 -26 M182 345 c4 8 -4 22 4 32" fill="none" stroke="#1d0d05" stroke-width="3" stroke-linecap="round"/>
-    <!-- puente -->
-    <path d="M124 372 Q150 360 176 372 L172 380 L128 380 Z" fill="#e8d2a8" stroke="#8a6a3c" stroke-width="1.5"/>
-    <!-- cordal -->
-    <path d="M138 392 L162 392 L168 456 L132 456 Z" fill="#1d1613"/>
-    <g fill="#c9c2b4"><circle cx="141" cy="400" r="2.5"/><circle cx="147" cy="400" r="2.5"/><circle cx="153" cy="400" r="2.5"/><circle cx="159" cy="400" r="2.5"/></g>
-    <!-- mentonera -->
-    <path d="M100 448 Q118 478 150 474 L148 462 Q122 462 110 440 Z" fill="#1d1613"/>
-    <!-- cuerdas -->
-    <g stroke="#e9e2d6" stroke-width="1"><line x1="144" y1="82" x2="141" y2="398"/><line x1="148.5" y1="82" x2="147" y2="398"/><line x1="152" y1="82" x2="153" y2="398"/><line x1="156" y1="82" x2="159" y2="398"/></g>
-    <!-- arco -->
-    <g class="bow-draw">
-      <line x1="40" y1="560" x2="350" y2="548" stroke="#7a3d17" stroke-width="5" stroke-linecap="round"/>
-      <line x1="62" y1="578" x2="346" y2="556" stroke="#efe9dc" stroke-width="3"/>
-      <rect x="44" y="562" width="34" height="20" rx="3" fill="#1d1613"/>
-      <circle cx="61" cy="572" r="3" fill="#e8e1d1"/>
-      <rect x="30" y="555" width="12" height="8" rx="2" fill="#c9a24a"/>
-      <path d="M344 544 L356 546 L352 560 L344 558 Z" fill="#efe9dc"/>
-    </g>
+  // El violín es la fotografía de la app; las coordenadas de las etiquetas están en pixeles de img/violin.webp
+  partes: () => {
+    const X = (x) => +(6 + x * 0.353).toFixed(1), Y = (y) => +(6 + y * 0.353).toFixed(1);
+    const at = (t, y, px, py) => ({ t, y, px: X(px), py: Y(py) });
+    return `
+  <svg viewBox="0 0 360 590" class="ill ill-partes" role="img" aria-label="Partes del violín y del arco">
+    ${BOW_DEFS}
+    <image href="img/violin.webp" x="6" y="6" width="183.6" height="480"/>
     ${labels([
-      { t: 'Voluta', y: 30, px: 164, py: 30 },
-      { t: 'Clavijas', y: 58, px: 182, py: 56 },
-      { t: 'Cejuela', y: 86, px: 161, py: 83 },
-      { t: 'Mástil', y: 140, px: 159, py: 140 },
-      { t: 'Diapasón', y: 230, px: 162, py: 260 },
-      { t: 'Tapa', y: 290, px: 196, py: 296 },
-      { t: 'Efes', y: 334, px: 182, py: 340 },
-      { t: 'Puente', y: 368, px: 176, py: 372 },
-      { t: 'Afinadores finos', y: 400, px: 160, py: 400 },
-      { t: 'Cordal', y: 432, px: 165, py: 430 },
-      { t: 'Mentonera', y: 470, px: 125, py: 466 },
-    ], 248)}
-    <g class="lbl" style="animation-delay:3s"><text x="36" y="600" class="small">Tornillo</text></g>
-    <g class="lbl" style="animation-delay:3.2s"><text x="60" y="545" class="small">Talón</text></g>
-    <g class="lbl" style="animation-delay:3.4s"><text x="170" y="545" class="small">Vara</text></g>
-    <g class="lbl" style="animation-delay:3.6s"><text x="190" y="590" class="small">Cerdas</text></g>
-    <g class="lbl" style="animation-delay:3.8s"><text x="322" y="534" class="small">Punta</text></g>
-  </svg>`,
+      at('Voluta', 24, 300, 55),
+      at('Clavijas', 54, 372, 122),
+      at('Cejuela', 93, 306, 248),
+      at('Mástil', 146, 311, 400),
+      at('Tapa', 218, 440, 610),
+      at('Diapasón', 254, 318, 720),
+      at('Efes', 318, 378, 930),
+      at('Puente', 350, 332, 966),
+      at('Afinador fino', 392, 314, 1113),
+      at('Cordal', 428, 282, 1200),
+      at('Mentonera', 464, 225, 1262),
+    ], 238)}
+    <g transform="translate(8 534) scale(.382)">${bow(900)}</g>
+    <g class="lbl" style="animation-delay:2.8s"><text x="12" y="520" class="small c" style="text-anchor:start">Punta</text></g>
+    <g class="lbl" style="animation-delay:3s"><text x="150" y="520" class="small c">Vara</text></g>
+    <g class="lbl" style="animation-delay:3.2s"><text x="150" y="568" class="small c">Cerdas</text></g>
+    <g class="lbl" style="animation-delay:3.4s"><text x="318" y="520" class="small c">Talón</text></g>
+    <g class="lbl" style="animation-delay:3.6s"><text x="352" y="568" class="small" style="text-anchor:end">Tornillo</text></g>
+  </svg>`;
+  },
 
   postura: () => `
   <svg viewBox="0 0 360 320" class="ill ill-postura" role="img" aria-label="Postura para sostener el violín">
@@ -125,26 +116,20 @@ const ILL = {
     <g class="cap6 k6"><text x="180" y="222">Mano redonda y flexible</text></g>
   </svg>`,
 
+  // Vista de frente: la mano del arco queda del lado de la cuerda Mi (derecha),
+  // así que arco abajo = el arco se mueve hacia la derecha, del talón a la punta.
   'arco-movimiento': () => `
-  <svg viewBox="0 0 360 260" class="ill ill-mov" role="img" aria-label="Movimiento del arco paralelo al puente">
-    <rect x="40" y="40" width="70" height="180" fill="#1d1613" rx="4"/>
-    <text x="75" y="236" class="small c">Diapasón</text>
-    <rect x="110" y="40" width="70" height="180" class="zone z1"/>
-    <rect x="180" y="40" width="70" height="180" class="zone z2"/>
-    <rect x="250" y="40" width="40" height="180" class="zone z3"/>
-    <text x="145" y="32" class="small c">sul tasto</text>
-    <text x="215" y="32" class="small c">normal</text>
-    <text x="270" y="32" class="small c">ponticello</text>
-    <rect x="290" y="36" width="14" height="188" fill="#e8d2a8" rx="3"/>
-    <text x="297" y="236" class="small c">Puente</text>
-    <g stroke="#e9e2d6"><line x1="20" y1="70" x2="340" y2="70" stroke-width="2.6"/><line x1="20" y1="110" x2="340" y2="110" stroke-width="2.1"/><line x1="20" y1="150" x2="340" y2="150" stroke-width="1.6"/><line x1="20" y1="190" x2="340" y2="190" stroke-width="1.1"/></g>
-    <defs><clipPath id="mclip"><rect x="0" y="40" width="360" height="184"/></clipPath></defs>
-    <g clip-path="url(#mclip)"><g class="bow-slide">
-      <rect x="206" y="-140" width="10" height="520" fill="#efe9dc" rx="2"/>
-      <rect x="216" y="-140" width="6" height="520" fill="#7a3d17" rx="3"/>
-    </g></g>
-    <g class="dir d-down"><text x="330" y="252" class="dirtxt">⊓ abajo</text></g>
-    <g class="dir d-up"><text x="330" y="252" class="dirtxt">V arriba</text></g>
+  <svg viewBox="0 0 400 300" class="ill ill-mov" role="img" aria-label="Movimiento del arco paralelo al puente">
+    ${BOW_DEFS}
+    <defs><clipPath id="movclip"><rect x="92" y="0" width="308" height="264" rx="12"/></clipPath></defs>
+    <g clip-path="url(#movclip)"><image href="img/body.webp" x="-73" y="-319" width="572" height="946"/></g>
+    <rect x="178" y="54" width="104" height="43" class="zone z1"/>
+    <rect x="178" y="97" width="104" height="43" class="zone z2"/>
+    <rect x="178" y="140" width="104" height="43" class="zone z3"/>
+    <g class="small"><text x="84" y="32" class="r">Diapasón</text><text x="84" y="80" class="r">sul tasto</text><text x="84" y="123" class="r ok">normal</text><text x="84" y="166" class="r">ponticello</text><text x="84" y="198" class="r">Puente</text></g>
+    <g clip-path="url(#movclip)"><g class="bow-slide"><g transform="translate(92 100)">${bow(900)}</g></g></g>
+    <g class="dir d-down"><text x="246" y="290" class="dirtxt">⊓ Arco abajo: hacia la punta →</text></g>
+    <g class="dir d-up"><text x="246" y="290" class="dirtxt">← V Arco arriba: hacia el talón</text></g>
   </svg>`,
 
   niveles: () => `
@@ -188,6 +173,12 @@ const ILL = {
   </svg>`,
 };
 
+// La misma ilustración puede salir dos veces en un libro (portada y página). Cada copia lleva
+// ids propios: si comparten id y la primera está oculta, se pierden degradados y recortes.
+let copies = 0;
 export function illustration(name) {
-  return ILL[name] ? `<figure class="ill-wrap">${ILL[name]()}</figure>` : '';
+  if (!ILL[name]) return '';
+  const n = ++copies;
+  const svg = ILL[name]().replace(/ id="([\w-]+)"/g, ` id="$1-${n}"`).replace(/url\(#([\w-]+)\)/g, `url(#$1-${n})`);
+  return `<figure class="ill-wrap">${svg}</figure>`;
 }

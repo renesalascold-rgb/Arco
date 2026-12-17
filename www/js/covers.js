@@ -43,10 +43,10 @@ export function coverSVG(levelIdx, name) {
     <rect width="120" height="168" fill="#000" filter="url(#grain${id})"/>
     <rect x="8" y="8" width="104" height="152" rx="3" fill="none" stroke="url(#gold)" stroke-width=".8" opacity=".8"/>
     <rect x="11" y="11" width="98" height="146" rx="2" fill="none" stroke="url(#gold)" stroke-width=".4" opacity=".6"/>
-    <text x="60" y="31" class="cv-num">${ROMAN[levelIdx]}</text>
-    <g transform="translate(0 8)">${EMBLEMS[levelIdx % EMBLEMS.length]}</g>
-    <text x="60" y="${l2 ? 144 : 150}" class="cv-title" ${l1.length > 9 ? 'textLength="92" lengthAdjust="spacingAndGlyphs"' : ''}>${l1}</text>
-    ${l2 ? `<text x="60" y="156" class="cv-title" ${l2.length > 9 ? 'textLength="92" lengthAdjust="spacingAndGlyphs"' : ''}>${l2}</text>` : ''}
+    <text x="60" y="34" class="cv-num">${ROMAN[levelIdx]}</text>
+    <g transform="translate(10.8 10.5) scale(.82)">${EMBLEMS[levelIdx % EMBLEMS.length]}</g>
+    <text x="60" y="${l2 ? 135 : 142}" class="cv-title" ${l1.length > 9 ? 'textLength="92" lengthAdjust="spacingAndGlyphs"' : ''}>${l1}</text>
+    ${l2 ? `<text x="60" y="149" class="cv-title" ${l2.length > 9 ? 'textLength="92" lengthAdjust="spacingAndGlyphs"' : ''}>${l2}</text>` : ''}
   </svg>`;
 }
 

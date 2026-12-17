@@ -150,7 +150,7 @@ body.immersive .tabbar { transform: translateY(110%); }
 .cover svg { width: 100%; height: 100%; }
 .cover .cv-title { font-family: var(--title); font-size: 11px; letter-spacing: .14em; fill: #f6dfb6; text-anchor: middle; }
 .cover .cv-sub { font-family: var(--serif); font-style: italic; font-size: 13px; fill: rgba(246,223,182,.8); text-anchor: middle; }
-.cover .cv-num { font-family: var(--title); font-size: 30px; fill: rgba(246,223,182,.9); text-anchor: middle; }
+.cover .cv-num { font-family: var(--title); font-size: 23px; fill: rgba(246,223,182,.9); text-anchor: middle; }
 .book-meta { margin-top: 10px; }
 .book-meta b { font-family: var(--serif); font-size: 19px; font-weight: 600; display: block; line-height: 1.15; }
 .book-meta small { color: var(--muted); font-size: 13px; }
@@ -319,6 +319,7 @@ input[type=range] { accent-color: var(--amber); }
 .ill .lbl { opacity: 0; animation: fadein .5s forwards; }
 .ill .lbl line { stroke: var(--amber); stroke-width: 1; }
 .ill .lbl circle { fill: var(--amber); }
+.ill-partes .lbl line { stroke: var(--amber2); stroke-width: 1.2; } .ill-partes text { font-size: 14.5px; } .ill-partes .small { font-size: 13px; }
 @keyframes fadein { to { opacity: 1; } }
 .ill-postura .post-violin { animation: slidein 1.4s ease-out both; }
 @keyframes slidein { from { transform: translate(60px, -30px) rotate(10deg); opacity: 0; } }
@@ -341,10 +342,11 @@ input[type=range] { accent-color: var(--amber); }
 .ill .ink text { fill: #5a3d22; font-weight: 700; }
 .ill .cap-final { text-anchor: middle; font-weight: 700; fill: var(--amber2); font-size: 14px; }
 .ill-mov .zone { opacity: .22; } .ill-mov .z1 { fill: #6a7fa8; } .ill-mov .z2 { fill: var(--green); opacity: .3; } .ill-mov .z3 { fill: #c4553a; }
-.ill-mov .bow-slide { animation: bowy 4s ease-in-out infinite; }
-@keyframes bowy { 0%, 100% { transform: translateY(-90px); } 50% { transform: translateY(90px); } }
-.ill-mov .dirtxt { text-anchor: end; font-weight: 700; fill: var(--amber2); font-size: 14px; }
-.ill-mov .d-down { animation: half 4s infinite; } .ill-mov .d-up { animation: half 4s infinite 2s; opacity: 0; }
+.ill-mov .r { text-anchor: end; font-size: 13px; fill: var(--muted); } .ill-mov .r.ok { fill: var(--green); font-weight: 700; }
+.ill-mov .bow-slide { animation: bowx 7s ease-in-out infinite; }
+@keyframes bowx { 0%, 100% { transform: translateX(-590px); } 50% { transform: translateX(22px); } }
+.ill-mov .dirtxt { text-anchor: middle; font-weight: 700; fill: var(--amber2); font-size: 15px; }
+.ill-mov .d-down { animation: half 7s infinite; } .ill-mov .d-up { animation: half 7s infinite 3.5s; opacity: 0; }
 @keyframes half { 0%, 48% { opacity: 1; } 50%, 100% { opacity: 0; } }
 .ill-niveles .str-dots circle { fill: #e9e2d6; }
 .ill-niveles .bow-tilt { transform-box: view-box; transform-origin: 180px 0; animation: tilt 8s steps(1) infinite; }
