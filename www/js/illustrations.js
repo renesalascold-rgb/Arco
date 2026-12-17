@@ -62,58 +62,30 @@ const ILL = {
   </svg>`;
   },
 
+  // Láminas pintadas: coordenadas en pixeles del original (1152 x 864)
   postura: () => `
-  <svg viewBox="0 0 360 320" class="ill ill-postura" role="img" aria-label="Postura para sostener el violín">
-    <!-- cuerpo -->
-    <path d="M100 300 L112 168 Q118 136 150 132 L210 132 Q242 136 248 168 L260 300" fill="#3a2e27" stroke="#5a4a40" stroke-width="2"/>
-    <rect x="166" y="106" width="28" height="30" rx="8" fill="#d9b48f"/>
-    <circle cx="180" cy="78" r="34" fill="#e1bf9a"/>
-    <path d="M150 62 Q180 30 212 62 Q205 44 180 42 Q156 44 150 62 Z" fill="#2a1c14"/>
-    <!-- violín -->
-    <g class="post-violin">
-      <path d="M200 120 C214 102 246 98 262 110 C276 120 274 134 262 142 C246 152 214 150 202 138 Z" fill="#a8541f" stroke="#4a210c" stroke-width="2"/>
-      <path d="M258 116 L338 92 L342 102 L262 128 Z" fill="#1d1613"/>
-      <circle cx="342" cy="94" r="7" fill="#a8541f" stroke="#4a210c" stroke-width="2"/>
-      <path d="M204 120 Q214 112 226 116 L222 126 Q212 124 208 130 Z" fill="#1d1613"/>
-    </g>
-    <!-- brazo izquierdo -->
-    <path d="M244 150 Q262 200 272 222 Q292 186 318 112" fill="none" stroke="#3a2e27" stroke-width="18" stroke-linecap="round" stroke-linejoin="round"/>
-    <circle cx="318" cy="108" r="10" fill="#e1bf9a"/>
-    <!-- brazo derecho y arco -->
-    <path d="M116 150 Q86 196 96 222 Q140 206 196 168" fill="none" stroke="#3a2e27" stroke-width="18" stroke-linecap="round" stroke-linejoin="round"/>
-    <circle cx="198" cy="166" r="10" fill="#e1bf9a"/>
-    <line x1="196" y1="170" x2="306" y2="52" stroke="#7a3d17" stroke-width="4" stroke-linecap="round"/>
-    <!-- puntos clave -->
-    <g class="pt p1"><circle cx="214" cy="112" r="16"/></g>
-    <g class="pt p2"><circle cx="228" cy="138" r="16"/></g>
-    <g class="pt p3"><circle cx="272" cy="220" r="16"/></g>
-    <g class="pt p4"><circle cx="316" cy="112" r="16"/></g>
-    <g class="cap c1"><text x="180" y="20">1 · La mandíbula descansa en la mentonera</text></g>
-    <g class="cap c2"><text x="180" y="20">2 · El violín se apoya en la clavícula</text></g>
-    <g class="cap c3"><text x="180" y="20">3 · El codo queda debajo del violín</text></g>
-    <g class="cap c4"><text x="180" y="20">4 · Muñeca recta, mano sin apretar</text></g>
+  <svg viewBox="60 50 1050 870" class="ill ill-postura" role="img" aria-label="Postura para sostener el violín">
+    <image href="img/postura.webp" width="1152" height="864"/>
+    <g class="pt p1"><circle cx="540" cy="345" r="56"/></g>
+    <g class="pt p2"><circle cx="476" cy="440" r="56"/></g>
+    <g class="pt p3"><circle cx="722" cy="742" r="56"/></g>
+    <g class="pt p4"><circle cx="856" cy="590" r="56"/></g>
+    <g class="cap c1"><text x="585" y="896">1 · La mandíbula descansa en la mentonera</text></g>
+    <g class="cap c2"><text x="585" y="896">2 · El violín se apoya en la clavícula</text></g>
+    <g class="cap c3"><text x="585" y="896">3 · El codo queda debajo del violín</text></g>
+    <g class="cap c4"><text x="585" y="896">4 · Muñeca recta, mano sin apretar</text></g>
   </svg>`,
 
   'arco-agarre': () => `
-  <svg viewBox="0 0 360 240" class="ill ill-agarre" role="img" aria-label="Cómo sostener el arco">
-    <!-- arco -->
-    <line x1="10" y1="120" x2="350" y2="114" stroke="#7a3d17" stroke-width="7" stroke-linecap="round"/>
-    <line x1="80" y1="150" x2="350" y2="128" stroke="#efe9dc" stroke-width="4"/>
-    <path d="M44 124 L118 122 L114 152 L58 156 Z" fill="#1d1613"/>
-    <circle cx="86" cy="138" r="5" fill="#e8e1d1"/>
-    <rect x="18" y="114" width="22" height="12" rx="3" fill="#c9a24a"/>
-    <!-- dedos (aparecen en orden) -->
-    <g class="fg f1"><path d="M132 186 Q112 168 122 140 Q126 130 132 128" class="finger"/></g>
-    <g class="fg f2"><path d="M130 52 Q120 88 128 124" class="finger"/></g>
-    <g class="fg f3"><path d="M106 56 Q96 92 102 124" class="finger"/></g>
-    <g class="fg f4"><path d="M170 58 Q160 92 164 114" class="finger"/></g>
-    <g class="fg f5"><path d="M80 70 Q72 94 84 112" class="finger"/></g>
-    <g class="cap6 k1"><text x="180" y="222">1 · Pulgar doblado, junto al talón</text></g>
-    <g class="cap6 k2"><text x="180" y="222">2 · Medio frente al pulgar</text></g>
-    <g class="cap6 k3"><text x="180" y="222">3 · Anular sobre el talón</text></g>
-    <g class="cap6 k4"><text x="180" y="222">4 · Índice apoyado en la vara</text></g>
-    <g class="cap6 k5"><text x="180" y="222">5 · Meñique curvo sobre la vara</text></g>
-    <g class="cap6 k6"><text x="180" y="222">Mano redonda y flexible</text></g>
+  <svg viewBox="80 100 1000 660" class="ill ill-agarre" role="img" aria-label="Cómo sostener el arco">
+    <image href="img/arco-agarre.webp" width="1152" height="864"/>
+    ${[[590, 590], [424, 500], [344, 478], [548, 500], [284, 408]].map(([x, y], i) => `<g class="fg f${i + 1}"><circle cx="${x}" cy="${y}" r="27"/><text x="${x}" y="${y + 12}">${i + 1}</text></g>`).join('')}
+    <g class="cap6 k1"><text x="580" y="735">1 · Pulgar doblado, junto al talón</text></g>
+    <g class="cap6 k2"><text x="580" y="735">2 · Medio frente al pulgar</text></g>
+    <g class="cap6 k3"><text x="580" y="735">3 · Anular sobre el talón</text></g>
+    <g class="cap6 k4"><text x="580" y="735">4 · Índice apoyado en la vara</text></g>
+    <g class="cap6 k5"><text x="580" y="735">5 · Meñique curvo sobre la vara</text></g>
+    <g class="cap6 k6"><text x="580" y="735">Mano redonda y flexible</text></g>
   </svg>`,
 
   // Vista de frente: la mano del arco queda del lado de la cuerda Mi (derecha),
@@ -175,10 +147,14 @@ const ILL = {
 
 // La misma ilustración puede salir dos veces en un libro (portada y página). Cada copia lleva
 // ids propios: si comparten id y la primera está oculta, se pierden degradados y recortes.
+const PAPER = new Set(['postura', 'arco-agarre']); // se pintan directo sobre el papel, sin marco oscuro
 let copies = 0;
 export function illustration(name) {
   if (!ILL[name]) return '';
   const n = ++copies;
   const svg = ILL[name]().replace(/ id="([\w-]+)"/g, ` id="$1-${n}"`).replace(/url\(#([\w-]+)\)/g, `url(#$1-${n})`);
-  return `<figure class="ill-wrap">${svg}</figure>`;
+  return `<figure class="ill-wrap${PAPER.has(name) ? ' on-paper' : ''}">${svg}</figure>`;
 }
+
+/** Ilustración con su marco, para las páginas del libro */
+export const plate = (name) => `<div class="plate${PAPER.has(name) ? ' on-paper' : ''}">${illustration(name)}</div>`;

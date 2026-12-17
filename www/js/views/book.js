@@ -3,7 +3,7 @@ import { LEVELS, LESSONS, lessonById } from '../content.js';
 import { store, save, markDone } from '../store.js';
 import { md, esc, ICONS, $, $$ } from '../ui.js';
 import { boardSVG } from '../fingerboard.js';
-import { illustration } from '../illustrations.js';
+import { plate } from '../illustrations.js';
 import { renderAbc, makePlayer } from '../score.js';
 import { chapterArt, ORNAMENT } from '../covers.js';
 
@@ -61,7 +61,7 @@ export function renderBook(el, id) {
           ${b.nopractice ? '' : `<a class="btn small ghost" href="#/practicar/ex/${b.exId}">${ICONS.mic} Practicar</a>`}
         </div></div>`) });
     else if (b.board) units.push({ els: frag(`<figure class="board-card">${b.title ? `<figcaption>${esc(b.title)}</figcaption>` : ''}${boardSVG(b.board, { flats: b.flats })}</figure>`) });
-    else if (b.anim) units.push({ els: frag(`<div class="plate">${illustration(b.anim)}</div>`) });
+    else if (b.anim) units.push({ els: frag(plate(b.anim)) });
     else if (b.tool === 'tuner') units.push({ els: frag(`<a class="tool-link" href="#/afinador">${ICONS.fork}<span><b>Abrir el afinador</b><small>Se activa solo al abrirlo</small></span>${ICONS.next}</a>`) });
     else if (b.tool === 'metronome') units.push({ els: frag(`<a class="tool-link" href="#/metronomo">${ICONS.metronome}<span><b>Abrir el metrónomo</b><small>Practica con un pulso constante</small></span>${ICONS.next}</a>`) });
     else if (b.quiz) units.push({ alone: true, quiz: b, els: frag(`<div class="quiz"><h4>Repaso rápido</h4>${b.quiz.map((q, qi) => `

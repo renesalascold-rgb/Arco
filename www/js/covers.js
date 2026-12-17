@@ -1,5 +1,5 @@
 // Portadas de los libros (uno por nivel) e imágenes de capítulo
-import { illustration } from './illustrations.js';
+import { plate } from './illustrations.js';
 import { boardSVG } from './fingerboard.js';
 
 const ROMAN = ['I', 'II', 'III', 'IV', 'V', 'VI'];
@@ -56,11 +56,15 @@ const PHOTOS = {
 };
 const CYCLE = ['scroll', 'bridge', 'body', 'chin'];
 
+// Capítulos con lámina propia en img/cap/<id>.webp (se preparan con scripts/lamina.py)
+const PLATES = new Set([]);
+
 /** Imagen para la portada de un capítulo */
 export function chapterArt(lesson, index) {
+  if (PLATES.has(lesson.id)) return `<div class="art painted"><img src="img/cap/${lesson.id}.webp" alt=""></div>`;
   if (PHOTOS[lesson.id]) return `<div class="art"><img src="img/${PHOTOS[lesson.id]}.webp" alt=""></div>`;
   const anim = lesson.body.find(b => b && b.anim);
-  if (anim) return `<div class="art"><div class="plate">${illustration(anim.anim)}</div></div>`;
+  if (anim) return `<div class="art">${plate(anim.anim)}</div>`;
   const board = lesson.body.find(b => b && b.board);
   if (board) return `<div class="art"><div class="plate board-plate">${boardSVG(board.board, { flats: board.flats }).replace('<div class="board-legend">', '<div class="board-legend" hidden>')}</div></div>`;
   return `<div class="art"><img src="img/${CYCLE[index % CYCLE.length]}.webp" alt=""></div>`;

@@ -321,15 +321,14 @@ input[type=range] { accent-color: var(--amber); }
 .ill .lbl circle { fill: var(--amber); }
 .ill-partes .lbl line { stroke: var(--amber2); stroke-width: 1.2; } .ill-partes text { font-size: 14.5px; } .ill-partes .small { font-size: 13px; }
 @keyframes fadein { to { opacity: 1; } }
-.ill-postura .post-violin { animation: slidein 1.4s ease-out both; }
-@keyframes slidein { from { transform: translate(60px, -30px) rotate(10deg); opacity: 0; } }
 .ill .pt circle { fill: none; stroke: var(--amber2); stroke-width: 2.5; opacity: 0; }
 .ill .cap text { text-anchor: middle; font-size: 13.5px; font-weight: 600; fill: var(--amber2); }
 .ill .cap, .ill .pt circle { opacity: 0; animation: cyc 12s infinite; }
 .ill .p1 circle, .ill .c1 { animation-delay: 1.4s; } .ill .p2 circle, .ill .c2 { animation-delay: 4.4s; }
 .ill .p3 circle, .ill .c3 { animation-delay: 7.4s; } .ill .p4 circle, .ill .c4 { animation-delay: 10.4s; }
 @keyframes cyc { 0% { opacity: 0; } 3% { opacity: 1; } 22% { opacity: 1; } 25%, 100% { opacity: 0; } }
-.ill .finger { fill: none; stroke: #e1bf9a; stroke-width: 15; stroke-linecap: round; }
+.ill-agarre .fg circle { fill: #8a3f17; stroke: #fff6e6; stroke-width: 4; }
+.ill-agarre .fg text { fill: #fff6e6; font-size: 34px; font-weight: 700; text-anchor: middle; }
 .ill-agarre .fg { opacity: 0; animation: build 12s infinite; }
 .ill-agarre .f1 { animation-delay: 0s; } .ill-agarre .f2 { animation-delay: 1.5s; } .ill-agarre .f3 { animation-delay: 3s; }
 .ill-agarre .f4 { animation-delay: 4.5s; } .ill-agarre .f5 { animation-delay: 6s; } .ill-agarre .f6 { animation-delay: 7.5s; }
@@ -341,6 +340,12 @@ input[type=range] { accent-color: var(--amber); }
 @keyframes cyc6last { 0% { opacity: 0; } 2% { opacity: 1; } 28% { opacity: 1; } 31%, 100% { opacity: 0; } }
 .ill .ink text { fill: #5a3d22; font-weight: 700; }
 .ill .cap-final { text-anchor: middle; font-weight: 700; fill: var(--amber2); font-size: 14px; }
+/* láminas pintadas sobre el papel */
+.ill-wrap.on-paper { background: var(--paper); }
+.plate.on-paper, .plate.on-paper .ill-wrap { background: none; box-shadow: none; padding: 0; }
+.ill-postura .pt circle { stroke: #b5471f; stroke-width: 8; }
+.ill-postura .cap text, .ill-agarre .cap6 text { font: 700 54px var(--serif); fill: #6e3415; }
+.chap .art.painted img { -webkit-mask-image: none; mask-image: none; filter: none; }
 .ill-mov .zone { opacity: .22; } .ill-mov .z1 { fill: #6a7fa8; } .ill-mov .z2 { fill: var(--green); opacity: .3; } .ill-mov .z3 { fill: #c4553a; }
 .ill-mov .r { text-anchor: end; font-size: 13px; fill: var(--muted); } .ill-mov .r.ok { fill: var(--green); font-weight: 700; }
 .ill-mov .bow-slide { animation: bowx 7s ease-in-out infinite; }
